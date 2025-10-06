@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>J's Cake Shop — Cozy Cakes</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J’s Cake Shop — Cozy & Sweet</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brown: #5c4033;
+      --cream: #fff7f0;
+      --light-pink: #f7d9c4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #3b2a23;
+      background: linear-gradient(180deg, #d7bfae, #f3e0d0, #d7bfae);
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    header {
+      background: var(--brown);
+      color: white;
+      text-align: center;
+      padding: 1.5rem 0;
+      font-size: 2rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    header p {
+      font-size: 1rem;
+      margin-top: 5px;
+      color: #f7d9c4;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      background: var(--cream);
+      padding: 0.8rem;
+      border-bottom: 2px solid var(--brown);
+    }
+
+    nav button {
+      background: var(--brown);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav button:hover {
+      background: #3b2a23;
+      transform: scale(1.05);
+    }
+
+    section {
+      display: none;
+      padding: 2rem 1rem;
+      max-width: 800px;
+      margin: 1.5rem auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h2 {
+      color: var(--brown);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .menu-item {
+      background: #fdf4ec;
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 1rem auto;
+      max-width: 600px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .menu-item h3 {
+      color: var(--brown);
+      margin-bottom: 5px;
+    }
+
+    .menu-item p {
+      margin-bottom: 4px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #4b2f24;
+    }
+
+    footer {
+      text-align: center;
+      background: var(--brown);
+      color: white;
+      padding: 1rem;
+      font-weight: 600;
+      margin-top: 2rem;
+    }
+
+    .socials a {
+      margin: 0 10px;
+      color: var(--brown);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .socials a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>J’s Cake Shop </h1>
+    <p>Cozy • Sweet • Aesthetic</p>
+  </header>
+
+  <nav>
+    <button onclick="showSection('menu')">Menu</button>
+    <button onclick="showSection('about')">About</button>
+    <button onclick="showSection('contact')">Contact</button>
+  </nav>
+
+  <section id="menu" class="active">
+    <h2>Our Menu</h2>
+
+    <div class="menu-item">
+      <h3>Chocolate Fudge Cake</h3>
+      <p>Rich, creamy, and full of chocolate love.</p>
+      <p class="price">₱450.00</p>
+    </div>
+
+    <div class="menu-item">
+      <h3>Red Velvet Cupcakes (6 pcs)</h3>
+      <p>Soft cupcakes with creamy cheese frosting.</p>
+      <p class="price">₱300.00</p>
+    </div>
+
+    <div class="menu-item">
+      <h3>Strawberry Delight Cake</h3>
+      <p>Sweet layers of strawberry and cream.</p>
+      <p class="price">₱500.00</p>
+    </div>
+
+    <div class="menu-item">
+      <h3>Classic Vanilla Cake</h3>
+      <p>Simple, fluffy, and made with love.</p>
+      <p class="price">₱400.00</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Welcome to <strong>J’s Cake Shop</strong> — a cozy corner where sweetness meets comfort. Our cakes are baked with love, inspired by warm homes and gentle smiles. Every slice brings a taste of happiness.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you!</p>
+    <div class="socials">
+      <a href="https://facebook.com" target="_blank">Facebook</a>
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      <a href="mailto:jscakeshop@gmail.com">Email</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 J’s Cake Shop — Cozy & Sweet
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
